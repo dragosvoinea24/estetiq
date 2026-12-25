@@ -19,6 +19,7 @@
     figure.append(img, caption);
     track.append(figure);
   });
+  [...track.children].forEach(card => { const clone = card.cloneNode(true); clone.setAttribute('aria-hidden','true'); track.append(clone); });
   const cards = [...track.children];
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {

@@ -248,3 +248,11 @@ input:focus,textarea:focus,select:focus{border-color:var(--red-bright);outline:3
 .concept-card figcaption strong{color:#fff;background:var(--red);border-radius:999px;padding:.42rem .7rem;letter-spacing:.08em;white-space:nowrap}
 .concept-foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--faint);font-size:.78rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;border-top:1px solid var(--line);padding-top:1.2rem;margin-top:2.8rem}
 @media(max-width:820px){.concept-head{grid-template-columns:1fr}.concept-card{flex-basis:min(82vw,390px)}.concept-card:nth-child(even).is-visible{transform:translateY(1rem)}}
+
+/* Marquee telefon: stânga spre dreapta */
+.concept-viewport{overflow:hidden;scroll-snap-type:none;padding-inline:0}
+.concept-track{animation:concept-marquee 42s linear infinite;transform:none!important}
+.concept-viewport:hover .concept-track,.concept-viewport:active .concept-track{animation-play-state:paused}
+@keyframes concept-marquee{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(max-width:820px){.concept-card{flex-basis:min(78vw,360px)}.concept-track{animation-duration:34s}}
+@media(prefers-reduced-motion:reduce){.concept-track{animation:none}.concept-viewport{overflow-x:auto}}
