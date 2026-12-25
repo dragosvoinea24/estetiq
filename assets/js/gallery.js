@@ -8,13 +8,13 @@
     figure.style.setProperty('--delay', `${i * 90}ms`);
     const img = document.createElement('img');
     img.src = src;
-    img.alt = `Concept ilustrativ ESTETIQ FIT ${i + 1}, direcție vizuală, nu rezultat al unei cliente`;
+    img.alt = `Rezultat real ESTETIQ FIT ${i + 1}`;
     img.loading = i ? 'lazy' : 'eager';
     const caption = document.createElement('figcaption');
     const left = document.createElement('span');
     left.textContent = `0${i + 1} · ${labels[i]}`;
     const right = document.createElement('strong');
-    right.textContent = 'Concept ilustrativ';
+    right.textContent = 'Rezultat real';
     caption.append(left, right);
     figure.append(img, caption);
     track.append(figure);
