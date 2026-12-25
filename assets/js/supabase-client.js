@@ -249,6 +249,23 @@
     });
   }
 
+  async function sendMessage(subject, body) {
+    var session = await getSession();
+    if (!session) throw new Error("Trebuie să fii autentificat.");
+    var user = session.user && session.user.id ? session.user : await getUser(session);
+    return request("/rest/v1/messages", {
+      method: "POST",
+      headers: Object.assign(authHeaders(session), { Prefer: "return=representation" }),
+      body: { user_id: user.id, email: user.email, subject: subject || "Mesaj ESTETIQ FIT", body: body }
+    });
+  }
+
+  async function getOwnMessages() {
+    var session = await getSession();
+    if (!session) return [];
+    return restSelect("messages", "select=id,subject,body,status,created_at&order=created_at.desc&limit=20", session);
+  }
+
   window.EstetiqSupabase = Object.freeze({
     isConfigured: function () { return configured; },
     getSession: getSession,
@@ -258,6 +275,8 @@
     requestPasswordReset: requestPasswordReset,
     updatePassword: updatePassword,
     signOut: signOut,
+    sendMessage: sendMessage,
+    getOwnMessages: getOwnMessages,
     restSelect: restSelect,
     getOwnProfile: getOwnProfile,
     updateOwnProfile: updateOwnProfile,

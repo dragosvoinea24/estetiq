@@ -67,6 +67,19 @@
       </div>
     </section>
 
+    <section class="section" aria-labelledby="messages-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Mesaje</p><h2 id="messages-title">Scrie-i lui Dragoș</h2></div>
+        <p>Mesajul se salvează în contul tău ESTETIQ FIT. Răspunsul vine personal, nu automat.</p>
+      </div>
+      <form id="message-form" class="panel">
+        <div class="field"><label for="message-subject">Subiect</label><input id="message-subject" maxlength="120" value="Mesaj ESTETIQ FIT"></div>
+        <div class="field"><label for="message-body">Mesaj</label><textarea id="message-body" maxlength="4000" required placeholder="Scrie scurt si clar unde esti acum si ce vrei sa schimbi."></textarea></div>
+        <button class="btn btn-primary" type="submit">Trimite mesajul</button>
+      </form>
+      <div class="content-grid" id="messages-grid" style="margin-top:1rem;padding-bottom:0"><div class="empty skeleton">Se încarcă mesajele…</div></div>
+    </section>
+
     <section class="section" aria-labelledby="articles-title">
       <div class="section-head">
         <div><p class="eyebrow">Educație</p><h2 id="articles-title">Articole</h2></div>

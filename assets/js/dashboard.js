@@ -9,6 +9,8 @@
   var programsGrid = document.getElementById("programs-grid");
   var articlesGrid = document.getElementById("articles-grid");
   var logoutButton = document.getElementById("logout-button");
+  var messagesGrid = document.getElementById("messages-grid");
+  var messageForm = document.getElementById("message-form");
 
   function showStatus(message, type) {
     if (!statusBox) return;
@@ -174,5 +176,39 @@
     });
   }
 
-  loadDashboard();
+  async function loadMessages() {
+    if (!messagesGrid || !client.getOwnMessages) return;
+    try {
+      var messages = await client.getOwnMessages();
+      messagesGrid.replaceChildren();
+      if (!messages.length) { messagesGrid.appendChild(emptyCard("Nu ai trimis încă niciun mesaj.")); return; }
+      messages.forEach(function (m) {
+        var card = element("article", "content-card");
+        card.appendChild(element("span", "badge", m.status || "new"));
+        card.appendChild(element("h3", "", m.subject || "Mesaj ESTETIQ FIT"));
+        card.appendChild(element("p", "", m.body || ""));
+        card.appendChild(element("p", "small", new Date(m.created_at).toLocaleString("ro-RO")));
+        messagesGrid.appendChild(card);
+      });
+    } catch (error) {
+      messagesGrid.replaceChildren(emptyCard("Mesajele nu au putut fi încărcate acum."));
+    }
+  }
+  if (messageForm) {
+    messageForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      var subject = document.getElementById("message-subject").value.trim();
+      var body = document.getElementById("message-body").value.trim();
+      if (body.length < 2) { showStatus("Scrie mesajul înainte de trimitere.", "error"); return; }
+      try {
+        await client.sendMessage(subject, body);
+        document.getElementById("message-body").value = "";
+        showStatus("Mesaj trimis. Îl vezi salvat în contul tău.", "success");
+        loadMessages();
+      } catch (error) {
+        showStatus("Mesajul nu a putut fi trimis acum. Încearcă din nou peste puțin timp.", "error");
+      }
+    });
+  }
+  loadDashboard().then(loadMessages);
 })();
