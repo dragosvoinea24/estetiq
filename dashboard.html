@@ -1,74 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ro">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Dashboard</title>
-<style>
-body{margin:0;background:#0a0a0a;color:#fff;font-family:Inter,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh}
-.loader{width:40px;height:40px;border:3px solid rgba(198,241,53,0.2);border-top-color:#c6f135;border-radius:50%;animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dashboard | ESTETIQ FIT</title>
+  <meta name="description" content="Dashboardul contului tău ESTETIQ FIT: profil, programe și articole disponibile rolului tău.">
+  <link rel="canonical" href="https://estetiq.fit/dashboard.html">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:site_name" content="ESTETIQ FIT">
+  <meta property="og:title" content="Dashboard | ESTETIQ FIT">
+  <meta property="og:description" content="Dashboardul contului tău ESTETIQ FIT.">
+  <meta property="og:url" content="https://estetiq.fit/dashboard.html">
+  <meta property="og:image" content="https://estetiq.fit/pozaeu.jpeg">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; img-src 'self' data: https:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body>
-<div class="loader"></div>
-<script type="module">
-  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
-  const supabase = createClient('https://utljkuefjdvdpmmzxnoi.supabase.co','sb_publishable_dJNniaqWOEVQLDLFms6bDQ_zoaRJqvb')
-  
-  try {
-    const { data: { session } } = await supabase.auth.getSession()
-    
-    if(!session){
-      location.replace('./index.html')
-      throw new Error('No session')
-    }
-    
-    const { data: p, error } = await supabase
-      .from('profiles')
-      .select('plan_level,role')
-      .eq('id', session.user.id)
-      .single()
-    
-    if(error || !p){
-      location.replace('user.html')
-      throw new Error('No profile')
-    }
-    
-    // Dacă e guest sau plan_level 0/null -> user.html
-    if(p.role === 'guest' || !p.plan_level || p.plan_level === 0){
-      location.replace('user.html')
-      throw new Error('Guest or no plan')
-    }
-    
-    // Plan 1,2,3 etc -> încarcă program
-    const { data: pr } = await supabase
-      .from('programs')
-      .select('html_content')
-      .eq('sort_order', p.plan_level)
-      .single()
-    
-    if(!pr?.html_content){
-      location.replace('user.html')
-      throw new Error('No program')
-    }
-    
-    document.open()
-    document.write(pr.html_content)
-    document.close()
-    
-  } catch(e) {
-    console.error(e)
-  }
-  // TEMP: Logout button
-const logoutBtn = document.createElement('button')
-logoutBtn.textContent = 'LOGOUT'
-logoutBtn.style.cssText = 'position:fixed;top:10px;right:10px;z-index:9999;padding:10px;background:red;color:#fff;border:none;border-radius:8px;cursor:pointer'
-logoutBtn.onclick = async () => {
-  await supabase.auth.signOut()
-  location.href = 'index.html'
-}
-document.body.appendChild(logoutBtn)
-</script>
+  <a class="skip-link" href="#continut">Sari la conținut</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>ESTETIQ FIT<small>Dashboard</small></span></a>
+      <nav class="nav" aria-label="Navigare principală">
+        <a href="progress-check.html">PROGRESS CHECK</a>
+        <a href="cont.html">Profil</a>
+        <a class="nav-cta" href="dashboard.html" aria-current="page">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="continut" class="wrap">
+    <section class="dashboard-head">
+      <div>
+        <p class="eyebrow">Dashboard</p>
+        <h1>Ce ai la dispoziție <em>azi.</em></h1>
+        <p class="lead">Conținutul de mai jos este citit din Supabase și filtrat server-side prin RLS, în funcție de contul și rolul tău.</p>
+      </div>
+      <aside class="profile-chip" aria-label="Profil curent">
+        <span>Cont</span>
+        <strong id="profile-name">Se verifică sesiunea…</strong>
+        <div class="small" id="profile-meta">Un moment.</div>
+        <div class="actions" style="margin-top:1rem">
+          <a class="btn btn-ghost" href="cont.html">Profil</a>
+          <button class="btn btn-ghost" type="button" id="logout-button">Deconectare</button>
+        </div>
+      </aside>
+    </section>
+
+    <div class="notice" id="config-notice" hidden>
+      <strong>Configurație de completat înainte de publicare.</strong>
+      Cheia publică Supabase trebuie adăugată în <code>assets/js/config.js</code>. Dashboardul nu poate citi date până atunci.
+    </div>
+    <div class="status" id="dashboard-status" role="status" aria-live="polite"></div>
+
+    <section class="section" aria-labelledby="programs-title" style="padding-top:2.5rem">
+      <div class="section-head">
+        <div><p class="eyebrow">Programe</p><h2 id="programs-title">Programele tale</h2></div>
+        <p>Utilizatorii fără acces premium văd doar programele gratuite. Conținutul premium apare doar conturilor premium sau admin, conform RLS.</p>
+      </div>
+      <div class="content-grid" id="programs-grid" style="padding-bottom:0">
+        <div class="empty skeleton">Se încarcă programele…</div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="articles-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Educație</p><h2 id="articles-title">Articole</h2></div>
+        <p>Articolele sunt afișate doar dacă politicile bazei de date permit accesul contului tău.</p>
+      </div>
+      <div class="content-grid" id="articles-grid">
+        <div class="empty skeleton">Se încarcă articolele…</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>ESTETIQ FIT</strong><p>Antrenează-te inteligent. Construiește conștient.</p></div>
+      <nav class="footer-links" aria-label="Linkuri subsol"><a href="index.html">Acasă</a><a href="progress-check.html">PROGRESS CHECK</a><a href="cont.html">Profil</a></nav>
+    </div>
+  </footer>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/supabase-client.js" defer></script>
+  <script src="assets/js/dashboard.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard.html
+Disallow: /login.html
+Disallow: /cont.html
+
+Sitemap: https://estetiq.fit/sitemap.xml
