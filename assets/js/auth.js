@@ -21,7 +21,7 @@
     var message = String((error && error.message) || "");
     var lower = message.toLowerCase();
     if (error && error.code === "ESTETIQ_NOT_CONFIGURED") {
-      return "Configurația publică Supabase trebuie completată înainte de publicare. Conturile nu pot fi folosite încă în această versiune locală.";
+      return "Momentan nu merge. Incearca mai tarziu.";
     }
     if (lower.indexOf("invalid login credentials") !== -1) {
       return "Emailul sau parola nu sunt corecte. Verifică datele și încearcă din nou.";
@@ -90,7 +90,7 @@
       setBusy(loginForm, true);
       try {
         await client.signIn(email, password);
-        showStatus("Autentificare reușită. Te ducem la dashboard…", "success");
+        showStatus("Gata. Intri in cont.", "success");
         window.location.assign("dashboard.html");
       } catch (error) {
         showStatus(friendlyError(error), "error");
@@ -189,7 +189,7 @@
         var result = await client.signUp(email, password, fullName);
         signupForm.reset();
         if (result && result.access_token) {
-          showStatus("Cont creat. Te ducem la dashboard…", "success");
+          showStatus("Cont creat. Intri in cont.", "success");
           window.location.assign("dashboard.html");
         } else {
           showStatus("Contul a fost creat. Verifică emailul și confirmă adresa înainte de autentificare.", "success");
@@ -248,7 +248,7 @@
           avatar_url: avatarUrl
         });
         if (Array.isArray(updated) && updated.length === 0) {
-          showStatus("Contul există, dar rândul de profil lipsește încă. Administratorul trebuie să verifice triggerul de creare a profilului în Supabase.", "error");
+          showStatus("Contul exista, dar mai trebuie un pas. Scrie-ne si rezolvam.", "error");
           return;
         }
         showStatus("Profilul a fost salvat.", "success");

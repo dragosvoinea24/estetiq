@@ -87,9 +87,9 @@
     if (!client || !client.isConfigured()) {
       if (configNotice) configNotice.hidden = false;
       profileName.textContent = "Configurație incompletă";
-      profileMeta.textContent = "Adaugă cheia publishable în assets/js/config.js înainte de publicare.";
-      renderList(programsGrid, [], "program", "Programele vor apărea după completarea configurației publice Supabase.");
-      renderList(articlesGrid, [], "article", "Articolele vor apărea după completarea configurației publice Supabase.");
+      profileMeta.textContent = "Incearca mai tarziu.";
+      renderList(programsGrid, [], "program", "Programele apar aici.");
+      renderList(articlesGrid, [], "article", "Articolele apar aici.");
       return;
     }
 
@@ -153,7 +153,7 @@
       }
 
       if (results.some(function (result) { return result.status === "rejected"; })) {
-        showStatus("O parte din conținut nu a putut fi încărcată. Accesul rămâne controlat de RLS; verifică schema și politicile Supabase.", "error");
+        showStatus("O parte nu s-a incarcat. Reincarca pagina.", "error");
       }
     } catch (error) {
       if (error && error.status === 401) {
@@ -161,11 +161,11 @@
         window.location.replace("login.html");
         return;
       }
-      profileName.textContent = "Nu am putut încărca dashboardul";
+      profileName.textContent = "Nu s-a incarcat contul";
       profileMeta.textContent = "Verifică conexiunea și încearcă din nou.";
       renderList(programsGrid, [], "program", "Programele nu au putut fi încărcate acum.");
       renderList(articlesGrid, [], "article", "Articolele nu au putut fi încărcate acum.");
-      showStatus("Dashboardul nu a putut fi încărcat. Nicio dată nu a fost modificată.", "error");
+      showStatus("Nu s-a incarcat. Incearca din nou.", "error");
     }
   }
 
