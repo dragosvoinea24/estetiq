@@ -271,3 +271,17 @@ input:focus,textarea:focus,select:focus{border-color:var(--red-bright);outline:3
 .concept-card{scroll-snap-align:center}
 .concept-controls{display:none!important}
 @media(max-width:820px){.concept-viewport{padding-inline:1rem}.concept-card{flex-basis:min(82vw,380px)}}
+
+/* PROGRESS CHECK telefon stabil */
+@media(max-width:820px){
+  .check-shell{padding:1rem 0 2rem}
+  .check-card{min-height:calc(100dvh - 7.5rem);padding:1.25rem;border-radius:24px;display:flex;flex-direction:column}
+  #check-app{flex:1;display:flex;flex-direction:column}
+  #check-app>div{flex:1;display:flex;flex-direction:column}
+  .question{min-height:7.2rem;margin:.6rem 0 1.2rem;font-size:1.85rem}
+  .options{gap:.65rem}
+  .option{min-height:4.6rem;padding:.85rem}
+  .check-nav{margin-top:auto;padding-top:1.25rem;flex-wrap:nowrap}
+  .check-nav .btn{flex:1;min-height:3.6rem}
+  .progress-track{margin:1rem 0 1.25rem}
+}

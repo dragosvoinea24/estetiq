@@ -371,7 +371,7 @@
 
     app.replaceChildren(content);
     setProgress();
-    window.scrollTo({ top: 0, behavior: "auto" });
+    if (state.screen === "result") window.scrollTo({ top: 0, behavior: "auto" });
     if (focusHeading) {
       var title = document.getElementById("check-heading");
       if (title) title.focus({ preventScroll: true });
